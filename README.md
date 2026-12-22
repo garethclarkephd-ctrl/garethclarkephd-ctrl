@@ -17,13 +17,13 @@ bounds. Nothing relies on qualitative demos.
 
 ## Selected Repositories
 
-- **latent-logic *(publishing soon)*:** Small-model experiments on latent reasoning and
+- **[latent-logic](https://github.com/garethclarkephd-ctrl/latent-logic):** Small-model experiments on latent reasoning and
   Subversion Attention For Efficient Reasoning (SAFER). Covers 12 propositional-logic, Kripke fixed-point, role-filler
   binding, and Pareto-comparison tasks where minimum parallel and sequential step depth is known for every item.
-- **reasoning-eval-suite *(publishing soon)*:** Dual-track procedural benchmark.
+- **[reasoning-eval-suite](https://github.com/garethclarkephd-ctrl/reasoning-eval-suite):** Dual-track procedural benchmark.
   Pairs a zero-backend nine-module browser sandbox with a seeded Python swarm runner for partitioned rule discovery,
   silent drift, Byzantine worker faults, and leave-one-out stressor attribution.
-- **starling *(publishing soon)*:** Multi-agent coding-swarm study coupling a 2D incompressible
+- **[starling](https://github.com/garethclarkephd-ctrl/starling):** Multi-agent coding-swarm study coupling a 2D incompressible
   CFD solver target (verified against Poiseuille, Taylor-Green vortex, and lid-driven cavity solutions) with telemetry
   comparing continuum flow models against queueing and Gunther USL baselines.
 - **[murmuration](https://github.com/garethclarkephd-ctrl/murmuration):** Computational physics workbench testing collective
