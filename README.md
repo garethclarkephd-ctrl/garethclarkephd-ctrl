@@ -1,31 +1,56 @@
 # Gareth Clarke
 
-I build reproducible experimental workbenches across neural reasoning, multi-agent coordination, and computational
-physics. Each project pairs an explicit mathematical or mechanistic hypothesis with an exact ground-truth verifier:
-known minimum logical depth, seeded micro-worlds, analytical fluid-dynamics solutions, or published experimental
-bounds. Nothing relies on qualitative demos.
+Experimental scientist, PhD from Trinity College Dublin and Adjunct Assistant Professor in
+Smart Manufacturing there. I took an in-line near-infrared instrument and its analytics
+software from concept to market, and I now build research tools where software agents do
+scientific work and the result can be checked.
 
-## Research Threads
+Everything here follows one rule: a stated hypothesis paired with an exact verifier. A
+known minimum logical depth, a seeded micro-world, an analytical fluid-dynamics solution,
+or a published experimental bound. No qualitative demos. When a result turns out to be
+wrong, the correction replaces it in the same repository.
 
-- **Latent and procedural reasoning:** testing whether small looped architectures and frontier agents compute multi-step
-  structure once surface shortcuts are removed and confounders, noise, or mid-run rule shifts vary independently.
-- **Multi-agent swarm dynamics:** measuring when verification topologies beat single-agent and majority-vote baselines
-  under partial information and corrupted workers, and testing continuum flow metrics against queueing models on live
-  coding swarms.
-- **Emergent-substrate physics:** scoring discrete lattice and analogue-gravity models against astrophysical
-  Lorentz-invariance, solar-system PPN, gravitational-wave, and precision electroweak limits.
+## A worked example
 
-## Selected Repositories
+In December 2026 I found four defects in my own benchmark harness: shifted seeded random
+streams, clamping, prompt leaks and cache reuse. All four are now fixed and covered by
+regression tests. One of them mattered to a published number. An unmatched 25-seed run had
+put a majority-vote gain under Byzantine faults at `+0.114`; once the conditions were
+properly matched across 2,000 seeds, it is `+0.014 (+/-0.011)`. The
+[correction](https://github.com/garethclarkephd/reasoning-eval-suite/blob/main/docs/FINDINGS.md)
+replaced the original figures rather than sitting alongside them.
 
-- **[latent-logic](https://github.com/garethclarkephd-ctrl/latent-logic):** Small-model experiments on latent reasoning and
-  Subversion Attention For Efficient Reasoning (SAFER). Covers 12 propositional-logic, Kripke fixed-point, role-filler
-  binding, and Pareto-comparison tasks where minimum parallel and sequential step depth is known for every item.
-- **[reasoning-eval-suite](https://github.com/garethclarkephd-ctrl/reasoning-eval-suite):** Dual-track procedural benchmark.
-  Pairs a zero-backend nine-module browser sandbox with a seeded Python swarm runner for partitioned rule discovery,
-  silent drift, Byzantine worker faults, and leave-one-out stressor attribution.
-- **[starling](https://github.com/garethclarkephd-ctrl/starling):** Multi-agent coding-swarm study coupling a 2D incompressible
-  CFD solver target (verified against Poiseuille, Taylor-Green vortex, and lid-driven cavity solutions) with telemetry
-  comparing continuum flow models against queueing and Gunther USL baselines.
-- **[murmuration](https://github.com/garethclarkephd-ctrl/murmuration):** Computational physics workbench testing collective
-  lattice excitations against QFT and general relativity. Evaluates dispersion, Chadha-Nielsen RG running, PPN light
-  bending, sonic horizons, Kaplan domain-wall fermions, and Symmetric Mass Generation.
+## Agent and reasoning evaluation
+
+- **[reasoning-eval-suite](https://github.com/garethclarkephd/reasoning-eval-suite)** — a
+  seeded Python runner pitting single agents against multi-agent teams under partitioned
+  rule discovery, silent drift and Byzantine worker faults, with leave-one-out stressor
+  attribution, alongside a zero-backend nine-module browser sandbox.
+- **[multi-model-review](https://github.com/garethclarkephd/multi-model-review)** — when
+  does critique by a second model family beat fresh-context self-review? Twelve sources
+  rated by evidence strength, whose findings reframed the study away from free-form debate
+  toward evidence-gated verification. Phase 2 compares four protocols on a 24-artefact
+  ground-truthed corpus with audited clean negative controls.
+- **[adaptation-frontier](https://github.com/garethclarkephd/adaptation-frontier)** — a
+  substrate-independent adaptation test with compute, memory, prior bits and online
+  experience all metered. Eight anti-circularity requirements, byte-identical reruns, and
+  a 15-seed calibration sweep across 135 worlds.
+
+## Scientific computing and physics
+
+- **[starling](https://github.com/garethclarkephd/starling)** — coding agents build a 2D
+  incompressible CFD solver, graded by hidden checks against Poiseuille flow, the
+  Taylor-Green vortex and Ghia et al. (1982) lid-driven cavity profiles. The first runs
+  passed 6 of 6. The coordination-model track is pre-registered and currently reports a
+  null, because one active-flux window is not enough to identify it.
+- **[murmuration](https://github.com/garethclarkephd/murmuration)** — scores emergent
+  accounts of particles and spacetime against astrophysical Lorentz-invariance,
+  solar-system PPN, gravitational-wave and precision electroweak bounds.
+- **[latent-logic](https://github.com/garethclarkephd/latent-logic)** — small-model
+  experiments on logic tasks where the minimum parallel and sequential step depth is known
+  for every item: propositional logic, Kripke fixed points, role-filler binding.
+
+## Elsewhere
+
+[Google Scholar](https://scholar.google.com/citations?user=9Y-jvV0AAAAJ) ·
+[LinkedIn](https://www.linkedin.com/in/gareth-clarke-a8754820)
