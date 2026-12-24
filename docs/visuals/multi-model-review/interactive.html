@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>multi-model-review — Interactive Venn & Kill-Bar Simulator</title>
+<style>
+:root {
+  --bg: #FAFAF7; --card: #FFFFFF; --border: #D8D6CE; --grid: #ECEAE3;
+  --ink: #18222F; --muted: #596575;
+  --teal: #0F766E; --teal-soft: #CCFBF1;
+  --slate: #334E68; --slate-soft: #E2E8F0;
+  --amber: #B45309; --amber-soft: #FEF3C7;
+  --crimson: #B91C1C; --crimson-soft: #FEE2E2;
+  --grey: #94A3B8; --grey-soft: #F1F5F9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+h1 { margin: 0 0 4px 0; font-size: 22px; letter-spacing: -0.3px; }
+.sub { margin: 0; font-size: 13px; color: var(--muted); }
+.badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.teal { color: var(--teal); background: var(--teal-soft); border-color: rgba(15,118,110,.35); }
+.badge.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(180,83,9,.35); }
+.badge.slate { color: var(--slate); background: var(--slate-soft); border-color: rgba(51,78,104,.35); }
+.badge.crimson { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(185,28,28,.35); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 14px; } }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.panel h2 { margin: 0 0 10px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel h2 span.meta { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 12px; }
+button.pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; }
+button.pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+label.ctrl { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--slate); }
+input[type="range"] { accent-color: var(--teal); cursor: pointer; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stat .k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.stat .v { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+th { color: var(--muted); font-weight: 600; background: var(--bg); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--grey-soft); }
+tr.selected td { background: var(--teal-soft); }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.tag.fail-d { background: var(--crimson); color: #fff; }
+.tag.fail-a { background: var(--crimson-soft); color: var(--crimson); }
+.tag.open { background: var(--grey-soft); color: var(--slate); border: 1px solid var(--border); }
+.tag.pass-a { background: var(--amber-soft); color: var(--amber); }
+.tag.pass-d { background: var(--teal); color: #fff; }
+.tag.pass-r { background: var(--slate); color: #fff; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+svg text { font-family: var(--sans); }
+svg text.mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>multi-model-review — Interactive Venn & Kill-Bar Simulator</h1>
+      <p class="sub">Explore the Phase 3 trade-off between cross-family unique defect catches and false flips (schematic; no Phase 3 scores yet), plus all 12 verified arXiv papers.</p>
+    </div>
+    <span class="badge slate">PHASE 1 DONE · P3 UNRUN</span>
+  </header>
+  
+<div class="grid-2">
+  <div class="panel">
+    <h2>A. Kill-bar simulator <span class="meta">SCHEMATIC · Phase 3 unrun</span></h2>
+    <div class="controls" style="flex-direction:column;align-items:stretch">
+      <label class="ctrl">Unique catches by Family B: <input id="uc" type="range" min="0" max="10" value="4"> <strong id="ucv">4</strong></label>
+      <label class="ctrl">False flips passing gate: <input id="ff" type="range" min="0" max="10" value="1"> <strong id="ffv">1</strong></label>
+      <label class="ctrl">Same-model fresh pass extra catches: <input id="sm" type="range" min="0" max="10" value="2"> <strong id="smv">2</strong></label>
+    </div>
+    <svg id="mmrsvg" viewBox="0 0 500 180" style="width:100%;height:auto"></svg>
+    <div class="stat" id="killbox" style="margin-top:8px"><div class="k">Kill-bar verdict</div><div class="v" id="killtxt">KEEP CROSS-MODEL</div></div>
+  </div>
+  <div class="panel" style="overflow-x:auto">
+    <h2>B. 12 arXiv-verified Phase 1 papers <span class="meta">24 Dec 2026 audit</span></h2>
+    <table><thead><tr><th>Key</th><th>Theme</th><th>Link</th></tr></thead>
+    <tbody>
+      <tr><td>Du2023 / Liang2023</td><td>Early debate claims</td><td><a href="https://arxiv.org/abs/2305.14325" target="_blank">2305.14325</a> · <a href="https://arxiv.org/abs/2305.19118" target="_blank">2305.19118</a></td></tr>
+      <tr><td>Huang2024 / Kamoi2024</td><td>Self-correction limits</td><td><a href="https://arxiv.org/abs/2310.01798" target="_blank">2310.01798</a> · <a href="https://arxiv.org/abs/2406.01297" target="_blank">2406.01297</a></td></tr>
+      <tr><td>Panickssery2024</td><td>Self-preference bias</td><td><a href="https://arxiv.org/abs/2404.13076" target="_blank">2404.13076</a></td></tr>
+      <tr><td>Verga2024</td><td>Diverse model juries</td><td><a href="https://arxiv.org/abs/2404.18796" target="_blank">2404.18796</a></td></tr>
+      <tr><td>Zhang2025 / Choi2025</td><td>Parity with voting</td><td><a href="https://arxiv.org/abs/2502.08788" target="_blank">2502.08788</a> · <a href="https://arxiv.org/abs/2508.17536" target="_blank">2508.17536</a></td></tr>
+      <tr><td>Wynn2025 / Yao2025</td><td>Sycophancy &amp; degradation</td><td><a href="https://arxiv.org/abs/2509.05396" target="_blank">2509.05396</a> · <a href="https://arxiv.org/abs/2509.23055" target="_blank">2509.23055</a></td></tr>
+      <tr><td>Xiang2026 / Song2026</td><td>Cross-model asymmetry</td><td><a href="https://arxiv.org/abs/2607.21656" target="_blank">2607.21656</a> · <a href="https://arxiv.org/abs/2610.01471" target="_blank">2610.01471</a></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+  <footer>
+    <span>Source: docs/FINDINGS.md · docs/DECISIONS.md (12 arXiv-verified papers)</span>
+    <span><a href="https://github.com/garethclarkephd/multi-model-review" target="_blank" rel="noreferrer">github.com/garethclarkephd/multi-model-review</a> · <a href="visual-abstract.svg">Static SVG</a></span>
+  </footer>
+</div>
+<script>
+function draw(){
+  const uc=+document.getElementById("uc").value, ff=+document.getElementById("ff").value, sm=+document.getElementById("sm").value;
+  document.getElementById("ucv").textContent=uc;
+  document.getElementById("ffv").textContent=ff;
+  document.getElementById("smv").textContent=sm;
+  const keep = (uc > sm) && (ff <= uc);
+  const sep = 42 + uc * 6;
+  document.getElementById("mmrsvg").innerHTML = `
+    <circle cx="${250-sep/2}" cy="90" r="64" fill="#E2E8F0" fill-opacity="0.72" stroke="#334E68" stroke-width="2"/>
+    <circle cx="${250+sep/2}" cy="90" r="64" fill="#CCFBF1" fill-opacity="0.72" stroke="#0F766E" stroke-width="2"/>
+    <text x="${250-sep/2-18}" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#334E68">Family A</text>
+    <text x="${250-sep/2-18}" y="102" text-anchor="middle" class="mono" font-size="9.5" fill="#334E68">+${sm} fresh</text>
+    <text x="${250+sep/2+18}" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Family B</text>
+    <text x="${250+sep/2+18}" y="102" text-anchor="middle" class="mono" font-size="9.5" fill="#0F766E">+${uc} unique</text>
+    <text x="250" y="170" text-anchor="middle" class="mono" font-size="10" fill="${keep?'#0F766E':'#B91C1C'}">Net vs fresh pass: ${uc-sm>=0?'+':''}${uc-sm} catches  ·  false flips: ${ff}</text>`;
+  const box=document.getElementById("killbox"), txt=document.getElementById("killtxt");
+  box.style.background = keep ? "var(--teal-soft)" : "var(--crimson-soft)";
+  box.style.borderColor = keep ? "rgba(15,118,110,.4)" : "rgba(185,28,28,.4)";
+  txt.style.color = keep ? "var(--teal)" : "var(--crimson)";
+  txt.textContent = keep ? "KEEP — beats fresh pass & flips ≤ catches" : (uc <= sm ? "DROP — does not beat fresh same-model pass" : "DROP — false flips exceed true catches");
+}
+["uc","ff","sm"].forEach(id=>document.getElementById(id).oninput=draw);
+draw();
+</script>
+</body>
+</html>

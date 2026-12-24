@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>reasoning-eval-suite — Interactive Accuracy–Cost Plane</title>
+<style>
+:root {
+  --bg: #FAFAF7; --card: #FFFFFF; --border: #D8D6CE; --grid: #ECEAE3;
+  --ink: #18222F; --muted: #596575;
+  --teal: #0F766E; --teal-soft: #CCFBF1;
+  --slate: #334E68; --slate-soft: #E2E8F0;
+  --amber: #B45309; --amber-soft: #FEF3C7;
+  --crimson: #B91C1C; --crimson-soft: #FEE2E2;
+  --grey: #94A3B8; --grey-soft: #F1F5F9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+h1 { margin: 0 0 4px 0; font-size: 22px; letter-spacing: -0.3px; }
+.sub { margin: 0; font-size: 13px; color: var(--muted); }
+.badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.teal { color: var(--teal); background: var(--teal-soft); border-color: rgba(15,118,110,.35); }
+.badge.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(180,83,9,.35); }
+.badge.slate { color: var(--slate); background: var(--slate-soft); border-color: rgba(51,78,104,.35); }
+.badge.crimson { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(185,28,28,.35); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 14px; } }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.panel h2 { margin: 0 0 10px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel h2 span.meta { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 12px; }
+button.pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; }
+button.pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+label.ctrl { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--slate); }
+input[type="range"] { accent-color: var(--teal); cursor: pointer; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stat .k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.stat .v { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+th { color: var(--muted); font-weight: 600; background: var(--bg); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--grey-soft); }
+tr.selected td { background: var(--teal-soft); }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.tag.fail-d { background: var(--crimson); color: #fff; }
+.tag.fail-a { background: var(--crimson-soft); color: var(--crimson); }
+.tag.open { background: var(--grey-soft); color: var(--slate); border: 1px solid var(--border); }
+.tag.pass-a { background: var(--amber-soft); color: var(--amber); }
+.tag.pass-d { background: var(--teal); color: #fff; }
+.tag.pass-r { background: var(--slate); color: #fff; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+svg text { font-family: var(--sans); }
+svg text.mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>reasoning-eval-suite — Interactive Accuracy–Cost Plane</h1>
+      <p class="sub">Explore all four seeded environments (2,000 matched seeds), compare accuracy vs composite cost, and inspect the 22 Dec 2026 harness correction.</p>
+    </div>
+    <span class="badge teal">MEASURED · 2,000 SEEDS · SCRIPTED</span>
+  </header>
+  
+<div class="grid-2">
+  <div class="panel">
+    <h2>A. Accuracy vs composite cost plane <span class="meta">hover nodes for details</span></h2>
+    <div class="controls" id="envbtns"></div>
+    <svg id="ressvg" viewBox="0 0 640 320" style="width:100%;height:auto"></svg>
+    <p class="note" id="resinfo">Hover or click any policy node to inspect exact accuracy, composite cost, and fault/drift rate. Note: probe budgets are not yet equal across policies.</p>
+  </div>
+  <div class="panel">
+    <h2>B. Stressor attribution (coupled_microworld, N=3) <span class="meta">leave-one-out Δ</span></h2>
+    <div class="stat" style="margin-bottom:10px;border-color:rgba(15,118,110,.35);background:var(--teal-soft)">
+      <div class="k" style="color:var(--teal)">22 Dec 2026 Harness Correction</div>
+      <div class="v" style="font-size:15px">25-seed buggy: <span style="color:var(--crimson)">+0.114</span> → 2,000-seed matched: <span style="color:var(--teal)">+0.014 ± 0.011</span></div>
+    </div>
+    <table><thead><tr><th>Policy · Stressor Removed</th><th>Δ Accuracy</th></tr></thead>
+    <tbody>
+      <tr><td>naive_majority · no_confounder</td><td><strong style="color:var(--amber)">+0.237 ± 0.007</strong></td></tr>
+      <tr><td>evidence_verifier · no_noise</td><td><strong style="color:var(--teal)">+0.147 ± 0.011</strong></td></tr>
+      <tr><td>evidence_verifier · no_byzantine</td><td><strong style="color:var(--crimson)">+0.118 ± 0.011</strong></td></tr>
+      <tr><td>naive_majority · no_byzantine</td><td><strong>+0.014 ± 0.011</strong></td></tr>
+    </tbody></table>
+    <p class="note">Four defects fixed with pytest regression tests: clamping bug, RNG stream shift, prompt leaks, and cache reuse. No live-model tables published.</p>
+  </div>
+</div>
+
+  <footer>
+    <span>Source: docs/FINDINGS.md (commit 8a94a9f, 24 Dec 2026)</span>
+    <span><a href="https://github.com/garethclarkephd/reasoning-eval-suite" target="_blank" rel="noreferrer">github.com/garethclarkephd/reasoning-eval-suite</a> · <a href="visual-abstract.svg">Static SVG</a></span>
+  </footer>
+</div>
+<script>
+const ENVS = [
+  {id:"partitioned_causal", col:"#0F766E", pts:[
+    {p:"solo (N=1)", c:5.47, a:0.99, n:"Baseline single-agent"},
+    {p:"naive_majority (N=3)", c:9.01, a:0.79, n:"−0.199 vs solo"},
+    {p:"evidence_verifier (N=3)", c:11.93, a:1.00, n:"Full recovery"},
+    {p:"evidence_verifier (N=5)", c:11.93, a:1.00, n:"Matches N=3"},
+  ]},
+  {id:"fault_aggregation", col:"#B91C1C", pts:[
+    {p:"solo (N=1)", c:8.72, a:0.84, n:"Baseline single-agent"},
+    {p:"naive_majority (N=3)", c:14.23, a:0.34, n:"−0.499 vs solo · 0.00 fault det."},
+    {p:"evidence_verifier (N=3)", c:28.50, a:0.86, n:"0.87 fault det."},
+    {p:"evidence_verifier (N=5)", c:23.75, a:0.86, n:"0.78 fault det."},
+  ]},
+  {id:"coupled_drift", col:"#334E68", pts:[
+    {p:"solo (N=1)", c:6.54, a:0.00, n:"Misses silent schema shift"},
+    {p:"naive_majority (N=3)", c:7.31, a:0.00, n:"Misses silent schema shift"},
+    {p:"evidence_verifier (N=3)", c:15.69, a:1.00, n:"1.00 drift recovery"},
+    {p:"evidence_verifier (N=5)", c:15.69, a:1.00, n:"1.00 drift recovery"},
+  ]},
+  {id:"coupled_microworld", col:"#B45309", pts:[
+    {p:"solo (N=1)", c:4.35, a:0.50, n:"4 stressors coupled"},
+    {p:"naive_majority (N=3)", c:4.38, a:0.33, n:"−0.175 vs solo · 0.00 fault det."},
+    {p:"evidence_verifier (N=3)", c:13.10, a:0.85, n:"0.75 fault det."},
+    {p:"evidence_verifier (N=5)", c:19.82, a:0.95, n:"0.81 fault det."},
+  ]},
+];
+const active = new Set(ENVS.map(e=>e.id));
+const btnBox = document.getElementById("envbtns");
+ENVS.forEach(e=>{
+  const b=document.createElement("button");
+  b.className="pill active"; b.textContent=e.id;
+  b.style.borderColor=e.col;
+  b.onclick=()=>{ if(active.has(e.id)&&active.size>1){active.delete(e.id);b.classList.remove("active");}else{active.add(e.id);b.classList.add("active");} draw(); };
+  btnBox.appendChild(b);
+});
+function draw(){
+  const x0=54, x1=612, yt=20, yb=274;
+  const mx=c=>x0+(c/31)*(x1-x0), my=a=>yb-(a/1.08)*(yb-yt);
+  let s="";
+  [0,0.25,0.5,0.75,1.0].forEach(t=>{s+=`<line x1="${x0}" y1="${my(t)}" x2="${x1}" y2="${my(t)}" stroke="#ECEAE3"/><text class="mono" x="${x0-8}" y="${my(t)+3.5}" text-anchor="end" font-size="10" fill="#596575">${t.toFixed(2)}</text>`;});
+  [0,5,10,15,20,25,30].forEach(t=>{s+=`<line x1="${mx(t)}" y1="${yt}" x2="${mx(t)}" y2="${yb}" stroke="#ECEAE3"/><text class="mono" x="${mx(t)}" y="${yb+16}" text-anchor="middle" font-size="10" fill="#596575">${t}</text>`;});
+  s+=`<text x="${(x0+x1)/2}" y="${yb+35}" text-anchor="middle" font-size="11" fill="#596575">Composite cost (probes + messages + tokens)</text>`;
+  ENVS.filter(e=>active.has(e.id)).forEach(e=>{
+    const [p0,p1,p2,p3]=e.pts;
+    s+=`<line x1="${mx(p0.c)}" y1="${my(p0.a)}" x2="${mx(p1.c)}" y2="${my(p1.a)}" stroke="${e.col}" stroke-width="2" stroke-dasharray="3 2.5"/>`;
+    s+=`<line x1="${mx(p1.c)}" y1="${my(p1.a)}" x2="${mx(p2.c)}" y2="${my(p2.a)}" stroke="${e.col}" stroke-width="2.2"/>`;
+    s+=`<line x1="${mx(p2.c)}" y1="${my(p2.a)}" x2="${mx(p3.c)}" y2="${my(p3.a)}" stroke="${e.col}" stroke-width="1.6" opacity="0.7"/>`;
+    e.pts.forEach((pt,i)=>{
+      const info=`${e.id} · ${pt.p} → accuracy ${pt.a.toFixed(2)}, cost ${pt.c.toFixed(2)} (${pt.n})`;
+      s+=`<circle cx="${mx(pt.c)}" cy="${my(pt.a)}" r="${i===0?5.5:i===1?6:6.5}" fill="${i===0?'#fff':e.col}" stroke="${i===0?e.col:'#fff'}" stroke-width="2" style="cursor:pointer" data-info="${info}"><title>${info}</title></circle>`;
+    });
+  });
+  const svg=document.getElementById("ressvg");
+  svg.innerHTML=s;
+  svg.querySelectorAll("circle").forEach(c=>c.addEventListener("mouseenter",()=>{document.getElementById("resinfo").textContent=c.dataset.info;}));
+}
+draw();
+</script>
+</body>
+</html>

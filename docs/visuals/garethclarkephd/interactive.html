@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gareth Clarke — Interactive Portfolio Verification Map</title>
+<style>
+:root {
+  --bg: #FAFAF7; --card: #FFFFFF; --border: #D8D6CE; --grid: #ECEAE3;
+  --ink: #18222F; --muted: #596575;
+  --teal: #0F766E; --teal-soft: #CCFBF1;
+  --slate: #334E68; --slate-soft: #E2E8F0;
+  --amber: #B45309; --amber-soft: #FEF3C7;
+  --crimson: #B91C1C; --crimson-soft: #FEE2E2;
+  --grey: #94A3B8; --grey-soft: #F1F5F9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+h1 { margin: 0 0 4px 0; font-size: 22px; letter-spacing: -0.3px; }
+.sub { margin: 0; font-size: 13px; color: var(--muted); }
+.badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.teal { color: var(--teal); background: var(--teal-soft); border-color: rgba(15,118,110,.35); }
+.badge.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(180,83,9,.35); }
+.badge.slate { color: var(--slate); background: var(--slate-soft); border-color: rgba(51,78,104,.35); }
+.badge.crimson { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(185,28,28,.35); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 14px; } }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.panel h2 { margin: 0 0 10px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel h2 span.meta { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 12px; }
+button.pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; }
+button.pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+label.ctrl { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--slate); }
+input[type="range"] { accent-color: var(--teal); cursor: pointer; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stat .k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.stat .v { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+th { color: var(--muted); font-weight: 600; background: var(--bg); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--grey-soft); }
+tr.selected td { background: var(--teal-soft); }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.tag.fail-d { background: var(--crimson); color: #fff; }
+.tag.fail-a { background: var(--crimson-soft); color: var(--crimson); }
+.tag.open { background: var(--grey-soft); color: var(--slate); border: 1px solid var(--border); }
+.tag.pass-a { background: var(--amber-soft); color: var(--amber); }
+.tag.pass-d { background: var(--teal); color: #fff; }
+.tag.pass-r { background: var(--slate); color: #fff; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+svg text { font-family: var(--sans); }
+svg text.mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Gareth Clarke — Interactive Portfolio Verification Map</h1>
+      <p class="sub">Click any node to inspect its verified outcome, known limit, GitHub repository, and standalone interactive visual abstract.</p>
+    </div>
+    <span class="badge teal">6 PUBLIC REPOS · 24 DEC 2026</span>
+  </header>
+  
+<div class="grid-2">
+  <div class="panel">
+    <h2>Verification map <span class="meta">click any node</span></h2>
+    <svg id="pfsvg" viewBox="0 0 640 340" style="width:100%;height:auto"></svg>
+  </div>
+  <div class="panel">
+    <h2 id="pfname">reasoning-eval-suite <span class="meta" id="pfstat">MEASURED</span></h2>
+    <p id="pfdesc" style="font-size:13px"></p>
+    <div class="kv">
+      <div class="stat"><div class="k">Headline outcome</div><div class="v" id="pfhead" style="font-size:13px"></div></div>
+      <div class="stat"><div class="k">Key limit / open</div><div class="v" id="pflim" style="font-size:12px"></div></div>
+    </div>
+    <p style="margin-top:16px;font-family:var(--mono);font-size:12px" id="pflinks"></p>
+  </div>
+</div>
+
+  <footer>
+    <span>github.com/garethclarkephd · Dublin, Ireland</span>
+    <span><a href="https://github.com/garethclarkephd" target="_blank" rel="noreferrer">github.com/garethclarkephd</a> · <a href="visual-abstract.svg">Static SVG</a></span>
+  </footer>
+</div>
+<script>
+const REPOS = [
+  {id:"adaptation-frontier",x:155,y:72,r:18,col:"#334E68",stat:"CALIBRATED",
+   desc:"Substrate-independent adaptation benchmark with 5 externally metered budgets inside Win32 Job Objects.",
+   head:"135 worlds · AR-1..8 PASS",lim:"0 model scores yet (S3 next)",url:"https://github.com/garethclarkephd/adaptation-frontier"},
+  {id:"latent-logic",x:155,y:170,r:19,col:"#B45309",stat:"PILOT · OPEN",
+   desc:"Propositional-logic, Kripke fixed-point, and binding tasks where exact parallel and sequential depth is known.",
+   head:"94 pilot runs · cue caught",lim:"Cue-free ≤ k=2; P2 (1,104) spec",url:"https://github.com/garethclarkephd/latent-logic"},
+  {id:"reasoning-eval-suite",x:355,y:72,r:21,col:"#0F766E",stat:"MEASURED",
+   desc:"Seeded Python runner comparing solo vs multi-agent policies across 4 coupled stressors + 9-module browser sandbox.",
+   head:"2,000 matched seeds · 17 tests",lim:"22 Dec fix: +0.114 → +0.014",url:"https://github.com/garethclarkephd/reasoning-eval-suite"},
+  {id:"multi-model-review",x:355,y:268,r:17,col:"#334E68",stat:"PROTOCOL READY",
+   desc:"Blinded cross-family critique reframed around uncorrelated fault discovery and an exact file:line evidence gate.",
+   head:"12 arXiv papers · 24-item corpus",lim:"No Phase 3 comparison yet",url:"https://github.com/garethclarkephd/multi-model-review"},
+  {id:"murmuration",x:545,y:72,r:20,col:"#0F766E",stat:"SCORED",
+   desc:"Falsification workbench scoring emergent-gravity and chiral-matter candidates across Lorentz, GR, and electroweak bounds.",
+   head:"13 candidates · Walls 1–4",lim:"0 emergent pass-derived",url:"https://github.com/garethclarkephd/murmuration"},
+  {id:"starling",x:545,y:170,r:19,col:"#B45309",stat:"NULL_B",
+   desc:"Coding agents build a 2D CFD solver checked externally against analytical and published flows; telemetry tests contention.",
+   head:"10 CFD runs · 6/6 valid checks",lim:"42 public fails; 6/12 windows",url:"https://github.com/garethclarkephd/starling"},
+];
+let sel="reasoning-eval-suite";
+function render(){
+  let s="";
+  [[60,22,"Logic & specs"],[260,22,"Multi-agent harnesses"],[455,22,"Physics & CFD"]].forEach(([x,y,t],i)=>{
+    s+=`<rect x="${x}" y="28" width="180" height="275" fill="${i%2===0?'#FAFAF7':'#fff'}" stroke="#ECEAE3"/>`;
+    s+=`<text x="${x+90}" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#334E68">${t}</text>`;
+  });
+  [[72,"Scored"],[170,"Pilot/Null"],[268,"Protocol"]].forEach(([y,t])=>{
+    s+=`<line x1="60" y1="${y}" x2="635" y2="${y}" stroke="#ECEAE3"/>`;
+    s+=`<text x="52" y="${y+4}" text-anchor="end" font-size="10" fill="#596575">${t}</text>`;
+  });
+  REPOS.forEach(r=>{
+    const on = r.id===sel;
+    s+=`<g style="cursor:pointer" data-id="${r.id}">`;
+    s+=`<circle cx="${r.x}" cy="${r.y}" r="${on?r.r+8:r.r+4}" fill="${r.col}" fill-opacity="${on?0.22:0.1}"/>`;
+    s+=`<circle cx="${r.x}" cy="${r.y}" r="${r.r}" fill="${r.col}" stroke="#fff" stroke-width="${on?2.5:1.5}"/>`;
+    s+=`<text class="mono" x="${r.x}" y="${r.y+r.r+18}" text-anchor="middle" font-size="10.5" font-weight="${on?700:600}" fill="#18222F">${r.id}</text>`;
+    s+=`</g>`;
+  });
+  const svg=document.getElementById("pfsvg");
+  svg.innerHTML=s;
+  svg.querySelectorAll("g").forEach(g=>g.onclick=()=>{sel=g.dataset.id;render();});
+  const c=REPOS.find(r=>r.id===sel);
+  document.getElementById("pfname").innerHTML=`${c.id} <span class="meta">${c.stat}</span>`;
+  document.getElementById("pfdesc").textContent=c.desc;
+  document.getElementById("pfhead").textContent=c.head;
+  document.getElementById("pflim").textContent=c.lim;
+  document.getElementById("pflinks").innerHTML=`<a href="${c.url}" target="_blank">GitHub repo →</a> &nbsp;·&nbsp; <a href="../${c.id}/interactive.html">Open interactive visual →</a>`;
+}
+render();
+</script>
+</body>
+</html>

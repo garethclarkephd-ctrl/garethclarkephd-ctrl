@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="Gareth Clarke — Reproducible Research Workbenches">
+  <defs>
+    <style>
+      .t-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .t-mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334E68"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1099" height="519" rx="12" fill="#FAFAF7" stroke="#D8D6CE" stroke-width="1"/>
+  <!-- Header -->
+  <text x="32" y="38" class="t-sans" font-size="21" font-weight="700" fill="#18222F" letter-spacing="-0.3">Gareth Clarke — Reproducible Research Workbenches</text>
+  <text x="32" y="60" class="t-sans" font-size="13" fill="#596575">Every claim is paired with an exact verifier; corrections and nulls replace earlier figures in place. MIT (code) · CC BY 4.0 (prose).</text>
+  <g transform="translate(1068, 26)">
+    <rect x="-220.8" y="0" width="220.8" height="24" rx="12" fill="#CCFBF1" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="-110.4" y="16" text-anchor="middle" class="t-mono" font-size="10.5" font-weight="600" fill="#0F766E">6 PUBLIC REPOS · 24 DEC 2026</text>
+  </g>
+  <line x1="32" y1="74" x2="1068" y2="74" stroke="#D8D6CE" stroke-width="1"/>
+  <rect x="32" y="92" width="1036" height="372" rx="8" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/><text x="46" y="114" class="t-sans" font-size="12" font-weight="700" fill="#18222F">Portfolio verification map — six research workbenches on two axes</text><text x="1054" y="114" text-anchor="end" class="t-mono" font-size="10" fill="#596575">garethclarkephd · 24 Dec 2026</text>
+  <rect x="182.0" y="150" width="288.0" height="262" fill="#FAFAF7" stroke="#ECEAE3"/>
+  <text x="326.0" y="434" text-anchor="middle" class="t-sans" font-size="11.5" font-weight="700" fill="#334E68">Formal logic &amp; specs</text>
+  <rect x="470.0" y="150" width="288.0" height="262" fill="#FFFFFF" stroke="#ECEAE3"/>
+  <text x="614.0" y="434" text-anchor="middle" class="t-sans" font-size="11.5" font-weight="700" fill="#334E68">Multi-agent / evaluation harnesses</text>
+  <rect x="758.0" y="150" width="288.0" height="262" fill="#FAFAF7" stroke="#ECEAE3"/>
+  <text x="902.0" y="434" text-anchor="middle" class="t-sans" font-size="11.5" font-weight="700" fill="#334E68">Computational physics &amp; CFD</text>
+  <line x1="182" y1="150.0" x2="1046" y2="150.0" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="170" y="197.7" text-anchor="end" class="t-sans" font-size="10.2" font-weight="600" fill="#596575">Scored / Calibrated Suite</text>
+  <line x1="182" y1="237.3" x2="1046" y2="237.3" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="170" y="285.0" text-anchor="end" class="t-sans" font-size="10.2" font-weight="600" fill="#596575">Pilot / Null / Correction</text>
+  <line x1="182" y1="324.7" x2="1046" y2="324.7" stroke="#ECEAE3" stroke-width="1"/>
+  <text x="170" y="372.3" text-anchor="end" class="t-sans" font-size="10.2" font-weight="600" fill="#596575">Protocol &amp; Corpus Ready</text>
+  <circle cx="222.0" cy="193.7" r="25" fill="#E2E8F0" stroke="#334E68" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="222.0" cy="193.7" r="18" fill="#334E68" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="254.0" y="185.7" text-anchor="start" class="t-mono" font-size="11.5" font-weight="700" fill="#18222F">adaptation-frontier</text>
+  <text x="254.0" y="201.7" text-anchor="start" class="t-sans" font-size="10" fill="#334E68" font-weight="600">135 calibrated worlds · AR-1..8</text>
+  <text x="254.0" y="215.7" text-anchor="start" class="t-mono" font-size="8.8" fill="#596575">0 model scores yet (S3 next)</text>
+  <circle cx="222.0" cy="281.0" r="26" fill="#FEF3C7" stroke="#B45309" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="222.0" cy="281.0" r="19" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="255.0" y="273.0" text-anchor="start" class="t-mono" font-size="11.5" font-weight="700" fill="#18222F">latent-logic</text>
+  <text x="255.0" y="289.0" text-anchor="start" class="t-sans" font-size="10" fill="#B45309" font-weight="600">94 pilot runs · parity cue caught</text>
+  <text x="255.0" y="303.0" text-anchor="start" class="t-mono" font-size="8.8" fill="#596575">Cue-free ≤ k=2; 1,104-run P2 spec</text>
+  <circle cx="510.0" cy="193.7" r="28" fill="#CCFBF1" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="510.0" cy="193.7" r="21" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="545.0" y="185.7" text-anchor="start" class="t-mono" font-size="11.5" font-weight="700" fill="#18222F">reasoning-eval-suite</text>
+  <text x="545.0" y="201.7" text-anchor="start" class="t-sans" font-size="10" fill="#0F766E" font-weight="600">2,000 matched seeds · 17 tests</text>
+  <text x="545.0" y="215.7" text-anchor="start" class="t-mono" font-size="8.8" fill="#596575">22 Dec fix: +0.114 → +0.014 ± 0.011</text>
+  <circle cx="510.0" cy="368.3" r="24" fill="#E2E8F0" stroke="#334E68" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="510.0" cy="368.3" r="17" fill="#334E68" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="541.0" y="360.3" text-anchor="start" class="t-mono" font-size="11.5" font-weight="700" fill="#18222F">multi-model-review</text>
+  <text x="541.0" y="376.3" text-anchor="start" class="t-sans" font-size="10" fill="#334E68" font-weight="600">12 arXiv papers · 24-item corpus</text>
+  <text x="541.0" y="390.3" text-anchor="start" class="t-mono" font-size="8.8" fill="#596575">Reframed to evidence gate; P3 next</text>
+  <circle cx="798.0" cy="193.7" r="27" fill="#CCFBF1" stroke="#0F766E" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="798.0" cy="193.7" r="20" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="832.0" y="185.7" text-anchor="start" class="t-mono" font-size="11.5" font-weight="700" fill="#18222F">murmuration</text>
+  <text x="832.0" y="201.7" text-anchor="start" class="t-sans" font-size="10" fill="#0F766E" font-weight="600">13 candidates · Walls 1–4 scored</text>
+  <text x="832.0" y="215.7" text-anchor="start" class="t-mono" font-size="8.8" fill="#596575">0 emergent pass-derived</text>
+  <circle cx="798.0" cy="281.0" r="26" fill="#FEF3C7" stroke="#B45309" stroke-opacity="0.35" stroke-width="1.2"/>
+  <circle cx="798.0" cy="281.0" r="19" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="831.0" y="273.0" text-anchor="start" class="t-mono" font-size="11.5" font-weight="700" fill="#18222F">starling</text>
+  <text x="831.0" y="289.0" text-anchor="start" class="t-sans" font-size="10" fill="#B45309" font-weight="600">10 CFD runs · 6/6 valid checks</text>
+  <text x="831.0" y="303.0" text-anchor="start" class="t-mono" font-size="8.8" fill="#596575">42 public fails; null_b (6/12 win.)</text>
+  <!-- Footer -->
+  <line x1="32" y1="482" x2="1068" y2="482" stroke="#D8D6CE" stroke-width="1"/>
+  <text x="32" y="504" class="t-mono" font-size="10.5" fill="#596575">github.com/garethclarkephd · Dublin, Ireland</text>
+  <text x="1068" y="504" text-anchor="end" class="t-mono" font-size="10.5" fill="#596575">Interactive companion maps each node to its visual abstract</text>
+</svg>

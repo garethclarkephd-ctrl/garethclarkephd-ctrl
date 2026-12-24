@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>adaptation-frontier — Interactive Calibration Sweep Profile</title>
+<style>
+:root {
+  --bg: #FAFAF7; --card: #FFFFFF; --border: #D8D6CE; --grid: #ECEAE3;
+  --ink: #18222F; --muted: #596575;
+  --teal: #0F766E; --teal-soft: #CCFBF1;
+  --slate: #334E68; --slate-soft: #E2E8F0;
+  --amber: #B45309; --amber-soft: #FEF3C7;
+  --crimson: #B91C1C; --crimson-soft: #FEE2E2;
+  --grey: #94A3B8; --grey-soft: #F1F5F9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+h1 { margin: 0 0 4px 0; font-size: 22px; letter-spacing: -0.3px; }
+.sub { margin: 0; font-size: 13px; color: var(--muted); }
+.badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.teal { color: var(--teal); background: var(--teal-soft); border-color: rgba(15,118,110,.35); }
+.badge.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(180,83,9,.35); }
+.badge.slate { color: var(--slate); background: var(--slate-soft); border-color: rgba(51,78,104,.35); }
+.badge.crimson { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(185,28,28,.35); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 14px; } }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.panel h2 { margin: 0 0 10px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel h2 span.meta { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 12px; }
+button.pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; }
+button.pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+label.ctrl { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--slate); }
+input[type="range"] { accent-color: var(--teal); cursor: pointer; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stat .k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.stat .v { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+th { color: var(--muted); font-weight: 600; background: var(--bg); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--grey-soft); }
+tr.selected td { background: var(--teal-soft); }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.tag.fail-d { background: var(--crimson); color: #fff; }
+.tag.fail-a { background: var(--crimson-soft); color: var(--crimson); }
+.tag.open { background: var(--grey-soft); color: var(--slate); border: 1px solid var(--border); }
+.tag.pass-a { background: var(--amber-soft); color: var(--amber); }
+.tag.pass-d { background: var(--teal); color: #fff; }
+.tag.pass-r { background: var(--slate); color: #fff; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+svg text { font-family: var(--sans); }
+svg text.mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>adaptation-frontier — Interactive Calibration Sweep Profile</h1>
+      <p class="sub">Explore the 15-seed calibration sweep (135 gated masked worlds) across Discrete (D), Continuous (C), and Relational (R) classes.</p>
+    </div>
+    <span class="badge slate">CALIBRATED · 0 MODEL SCORES YET</span>
+  </header>
+  
+<div class="grid-2">
+  <div class="panel">
+    <h2>A. Non-overlapping L_g tiers &amp; oracle ceiling <span class="meta">135 worlds</span></h2>
+    <div class="controls">
+      <button class="pill active" data-c="ALL">All classes (9)</button>
+      <button class="pill" data-c="D">Discrete (D)</button>
+      <button class="pill" data-c="C">Continuous (C)</button>
+      <button class="pill" data-c="R">Relational (R)</button>
+    </div>
+    <svg id="afsvg" viewBox="0 0 600 280" style="width:100%;height:auto"></svg>
+    <p class="note">Subsystem 3 comparative model evaluations (A1/A2 transformers vs Level B/C architectures) have not run yet.</p>
+  </div>
+  <div class="panel" style="overflow-x:auto">
+    <h2>B. Tier metrics <span class="meta">exact sweep table</span></h2>
+    <table id="aftbl"><thead><tr><th>Tier</th><th>Accepted</th><th>L_g median (range)</th><th>Oracle</th><th>Max floor</th></tr></thead><tbody></tbody></table>
+    <p class="note">Boundary-fault surprise calibration: <strong>135 / 135</strong> within class tolerances (10% Class C, 25% Classes D and R). All AR-1..AR-8 anti-circularity gates PASS.</p>
+  </div>
+</div>
+
+  <footer>
+    <span>Source: docs/audits/2026-12-08-calibration-sweep.md (commit 9000b0a)</span>
+    <span><a href="https://github.com/garethclarkephd/adaptation-frontier" target="_blank" rel="noreferrer">github.com/garethclarkephd/adaptation-frontier</a> · <a href="visual-abstract.svg">Static SVG</a></span>
+  </footer>
+</div>
+<script>
+const TIERS = [
+  ["R/low","R","15/15 (100%)",3120,3096,3152,0.997,0.003,"#334E68"],
+  ["D/low","D","15/17 (88.2%)",3936,3896,3968,0.993,0.013,"#0F766E"],
+  ["R/med","R","15/15 (100%)",4504,4408,4552,0.997,0.003,"#334E68"],
+  ["D/med","D","15/15 (100%)",6136,6064,6208,0.987,0.007,"#0F766E"],
+  ["R/high","R","15/15 (100%)",6848,6736,6904,0.997,0.003,"#334E68"],
+  ["D/high","D","15/15 (100%)",8960,8904,9072,0.983,0.007,"#0F766E"],
+  ["C/low","C","15/16 (93.8%)",9760,9720,9808,0.990,0.027,"#B45309"],
+  ["C/med","C","15/15 (100%)",18552,18504,18840,0.990,0.013,"#B45309"],
+  ["C/high","C","15/15 (100%)",30312,30264,30352,0.983,0.007,"#B45309"],
+];
+let cls="ALL";
+function render(){
+  const vis = TIERS.filter(t=>cls==="ALL"||t[1]===cls);
+  const x0=70,x1=556,yt=22,yb=236;
+  const mx=v=>x0+(Math.log10(v)-Math.log10(2800))/(Math.log10(34000)-Math.log10(2800))*(x1-x0);
+  let s="";
+  [3000,6000,10000,20000,30000].forEach(tk=>{s+=`<line x1="${mx(tk)}" y1="${yt}" x2="${mx(tk)}" y2="${yb}" stroke="#ECEAE3"/><text class="mono" x="${mx(tk)}" y="${yb+18}" text-anchor="middle" font-size="10" fill="#596575">${tk/1000}k bits</text>`;});
+  vis.forEach((t,i)=>{
+    const y=yt+20+i*(190/Math.max(1,vis.length));
+    s+=`<text class="mono" x="${x0-10}" y="${y+4}" text-anchor="end" font-size="10" fill="#18222F">${t[0]}</text>`;
+    s+=`<line x1="${mx(t[4])}" y1="${y}" x2="${mx(t[5])}" y2="${y}" stroke="${t[8]}" stroke-width="5" stroke-linecap="round"/>`;
+    s+=`<circle cx="${mx(t[3])}" cy="${y}" r="5" fill="${t[8]}" stroke="#fff" stroke-width="1.2"/>`;
+    s+=`<text class="mono" x="${mx(t[5])+8}" y="${y+3.5}" font-size="9" fill="${t[8]}">${t[3].toLocaleString()} bits · oracle ${t[6].toFixed(3)}</text>`;
+  });
+  document.getElementById("afsvg").innerHTML=s;
+  document.querySelector("#aftbl tbody").innerHTML=vis.map(t=>`<tr><td>${t[0]}</td><td>${t[2]}</td><td>${t[3].toLocaleString()} (${t[4].toLocaleString()}–${t[5].toLocaleString()})</td><td>${t[6].toFixed(3)}</td><td>${t[7].toFixed(3)}</td></tr>`).join("");
+}
+document.querySelectorAll("button.pill").forEach(b=>b.onclick=()=>{document.querySelectorAll("button.pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");cls=b.dataset.c;render();});
+render();
+</script>
+</body>
+</html>

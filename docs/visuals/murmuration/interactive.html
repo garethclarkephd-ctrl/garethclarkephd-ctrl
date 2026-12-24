@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>murmuration — Interactive Wall 4 (H13) No-Laundering Lattice</title>
+<style>
+:root {
+  --bg: #FAFAF7; --card: #FFFFFF; --border: #D8D6CE; --grid: #ECEAE3;
+  --ink: #18222F; --muted: #596575;
+  --teal: #0F766E; --teal-soft: #CCFBF1;
+  --slate: #334E68; --slate-soft: #E2E8F0;
+  --amber: #B45309; --amber-soft: #FEF3C7;
+  --crimson: #B91C1C; --crimson-soft: #FEE2E2;
+  --grey: #94A3B8; --grey-soft: #F1F5F9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+h1 { margin: 0 0 4px 0; font-size: 22px; letter-spacing: -0.3px; }
+.sub { margin: 0; font-size: 13px; color: var(--muted); }
+.badge { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.teal { color: var(--teal); background: var(--teal-soft); border-color: rgba(15,118,110,.35); }
+.badge.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(180,83,9,.35); }
+.badge.slate { color: var(--slate); background: var(--slate-soft); border-color: rgba(51,78,104,.35); }
+.badge.crimson { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(185,28,28,.35); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 14px; } }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.panel h2 { margin: 0 0 10px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel h2 span.meta { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 12px; }
+button.pill { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; }
+button.pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+label.ctrl { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--slate); }
+input[type="range"] { accent-color: var(--teal); cursor: pointer; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.stat .k { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.stat .v { font-family: var(--mono); font-size: 17px; font-weight: 700; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+th { color: var(--muted); font-weight: 600; background: var(--bg); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--grey-soft); }
+tr.selected td { background: var(--teal-soft); }
+.tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.tag.fail-d { background: var(--crimson); color: #fff; }
+.tag.fail-a { background: var(--crimson-soft); color: var(--crimson); }
+.tag.open { background: var(--grey-soft); color: var(--slate); border: 1px solid var(--border); }
+.tag.pass-a { background: var(--amber-soft); color: var(--amber); }
+.tag.pass-d { background: var(--teal); color: #fff; }
+.tag.pass-r { background: var(--slate); color: #fff; }
+footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+svg text { font-family: var(--sans); }
+svg text.mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>murmuration — Interactive Wall 4 (H13) No-Laundering Lattice</h1>
+      <p class="sub">Filter all 13 emergent candidates across Walls 1–3. Strict precedence: fail-derived > fail-assumed > open > pass-assumed > pass-derived > pass-reference.</p>
+    </div>
+    <span class="badge slate">SCORED · 0 EMERGENT PASS-DERIVED</span>
+  </header>
+  
+<div class="grid-2">
+  <div class="panel" style="overflow-x:auto">
+    <h2>A. Wall 4 joint scorecard <span class="meta">click a row</span></h2>
+    <div class="controls">
+      <button class="pill active" data-f="all">All (13)</button>
+      <button class="pill" data-f="fail-d">fail-derived (10)</button>
+      <button class="pill" data-f="open">open (1)</button>
+      <button class="pill" data-f="pass">pass (2)</button>
+    </div>
+    <table id="mutbl"><thead><tr><th>Candidate</th><th>Wall 1</th><th>Wall 2</th><th>Wall 3</th><th>Joint</th><th>Worst margin</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>B. Selected candidate binding check <span class="meta" id="mubind">click row</span></h2>
+    <div id="mudetail" style="font-size:13px;color:var(--slate)">Select any row in the lattice to inspect its Wall 1–3 verdicts, binding experimental check, and why an assumed pass cannot override a derived failure.</div>
+    <div class="kv" style="margin-top:16px">
+      <div class="stat"><div class="k">Emergent pass-derived</div><div class="v" style="color:var(--crimson)">0 / 12</div></div>
+      <div class="stat"><div class="k">Ideal assumed (C11)</div><div class="v" style="color:var(--amber)">pass-a</div></div>
+      <div class="stat"><div class="k">SM + GR control (C12)</div><div class="v" style="color:var(--slate)">pass-r</div></div>
+    </div>
+  </div>
+</div>
+
+  <footer>
+    <span>Source: research/falsification-matrix.md (Walls 1–4, H01–H13, commit ed99c39)</span>
+    <span><a href="https://github.com/garethclarkephd/murmuration" target="_blank" rel="noreferrer">github.com/garethclarkephd/murmuration</a> · <a href="visual-abstract.svg">Static SVG</a></span>
+  </footer>
+</div>
+<script>
+const ROWS = [
+  ["C01-asymmetric-lattice","fail-a","fail-d","fail-d","fail-d","10^4.6x","H03-static-acoustic/CASSINI_PPN_GAMMA"],
+  ["C02-symmetric-lattice-weak-qed","fail-d","fail-d","fail-d","fail-d","10^18.1x","H02-weak-qed-rg/CRAB_CHERENKOV_1P4PEV"],
+  ["C03-acoustic-bec-superfluid","fail-d","fail-d","fail-d","fail-d","10^18.1x","H02-weak-qed-rg/CRAB_CHERENKOV_1P4PEV"],
+  ["C04-sakharov-induced-gravity","fail-d","fail-d","pass-d","fail-d","10^125.1x","H07-induced-gravity/VACUUM_ENERGY"],
+  ["C05-lattice-spin2-rpa","pass-d","fail-d","fail-d","fail-d","10^0.3x","H07-lattice-spin2-shared/GW_TENSOR_POLARIZATIONS"],
+  ["C06-rank2-vector-cubic","fail-d","fail-d","open","fail-d","10^18.1x","H02-weak-qed-rg/CRAB_CHERENKOV_1P4PEV"],
+  ["C07-rank2-icosahedral","fail-d","fail-d","open","fail-d","10^18.1x","H02-weak-qed-rg/CRAB_CHERENKOV_1P4PEV"],
+  ["C08-gu-wen-l-type","open","fail-d","open","fail-d","10^2.0x","H08-gu-wen-l-type/GW_DISPERSION_INDEX"],
+  ["C09-gu-wen-n-type","open","open","open","open","n/a","unmodeled (L=2 ED = 4.50 PB)"],
+  ["C09b-gu-wen-n-type-quad","open","fail-d","open","fail-d","10^14.5x","H12-gu-wen-n-type-quadratic-aniso/GW_LINEAR_BIREFRINGENCE"],
+  ["C10-domain-wall-yukawa","pass-d","open","fail-d","fail-d","10^0.4x","H06-yukawa-mirror/EW_OBLIQUE_S"],
+  ["C11-smg-strong-uv-ideal","pass-a","pass-a","pass-a","pass-a","n/a","H02-strong-uv-rg/LEP_SYNCHROTRON (assumed)"],
+  ["C12-sm-plus-gr-control","pass-r","pass-r","pass-r","pass-r","n/a","H04-spin2-gr/GW170817_SPEED (control)"],
+];
+let filt = "all", sel = ROWS[3][0];
+const tg = s => `<span class="tag ${s}">${s}</span>`;
+function render(){
+  const vis = ROWS.filter(r => filt==="all" || (filt==="pass" ? r[4].startsWith("pass") : r[4]===filt));
+  document.querySelector("#mutbl tbody").innerHTML = vis.map(r=>`<tr class="clickable ${r[0]===sel?'selected':''}" data-id="${r[0]}"><td>${r[0]}</td><td>${tg(r[1])}</td><td>${tg(r[2])}</td><td>${tg(r[3])}</td><td>${tg(r[4])}</td><td>${r[5]}</td></tr>`).join("");
+  document.querySelectorAll("#mutbl tbody tr").forEach(tr=>tr.onclick=()=>{sel=tr.dataset.id;render();});
+  const cur = ROWS.find(r=>r[0]===sel) || ROWS[0];
+  document.getElementById("mubind").textContent = cur[0];
+  document.getElementById("mudetail").innerHTML = `<p><strong>Joint verdict:</strong> ${tg(cur[4])}</p><p><strong>Binding check:</strong> <code>${cur[6]}</code></p><p><strong>Worst failure margin:</strong> <code>${cur[5]}</code></p><p><strong>Sector breakdown:</strong> Wall 1 (Lorentz) ${tg(cur[1])} · Wall 2 (Spin-2/GR) ${tg(cur[2])} · Wall 3 (Chiral fermions) ${tg(cur[3])}</p>`;
+}
+document.querySelectorAll("button.pill").forEach(b=>b.onclick=()=>{document.querySelectorAll("button.pill").forEach(x=>x.classList.remove("active"));b.classList.add("active");filt=b.dataset.f;render();});
+render();
+</script>
+</body>
+</html>
