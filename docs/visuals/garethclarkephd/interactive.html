@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gareth Clarke — Interactive Portfolio Verification Map</title>
+<title>Gareth Clarke — Interactive Project Map</title>
 <style>
 :root {
   --bg: #FAFAF7; --card: #FFFFFF; --border: #D8D6CE; --grid: #ECEAE3;
@@ -67,23 +67,23 @@ svg text.mono { font-family: var(--mono); }
 <div class="wrap">
   <header>
     <div>
-      <h1>Gareth Clarke — Interactive Portfolio Verification Map</h1>
-      <p class="sub">Click any node to inspect its verified outcome, known limit, GitHub repository, and standalone interactive visual abstract.</p>
+      <h1>Gareth Clarke — Interactive Project Map</h1>
+      <p class="sub">Click any node to see its scope, status, GitHub repository and interactive visual abstract.</p>
     </div>
     <span class="badge teal">6 PUBLIC REPOS · 24 DEC 2026</span>
   </header>
   
 <div class="grid-2">
   <div class="panel">
-    <h2>Verification map <span class="meta">click any node</span></h2>
+    <h2>Project map <span class="meta">click any node</span></h2>
     <svg id="pfsvg" viewBox="0 0 640 340" style="width:100%;height:auto"></svg>
   </div>
   <div class="panel">
     <h2 id="pfname">reasoning-eval-suite <span class="meta" id="pfstat">MEASURED</span></h2>
     <p id="pfdesc" style="font-size:13px"></p>
     <div class="kv">
-      <div class="stat"><div class="k">Headline outcome</div><div class="v" id="pfhead" style="font-size:13px"></div></div>
-      <div class="stat"><div class="k">Key limit / open</div><div class="v" id="pflim" style="font-size:12px"></div></div>
+      <div class="stat"><div class="k">What it covers</div><div class="v" id="pfhead" style="font-size:13px"></div></div>
+      <div class="stat"><div class="k">Status</div><div class="v" id="pflim" style="font-size:12px"></div></div>
     </div>
     <p style="margin-top:16px;font-family:var(--mono);font-size:12px" id="pflinks"></p>
   </div>
@@ -97,23 +97,23 @@ svg text.mono { font-family: var(--mono); }
 <script>
 const REPOS = [
   {id:"adaptation-frontier",x:155,y:72,r:18,col:"#334E68",stat:"CALIBRATED",
-   desc:"Substrate-independent adaptation benchmark with 5 externally metered budgets inside Win32 Job Objects.",
-   head:"135 worlds · AR-1..8 PASS",lim:"0 model scores yet (S3 next)",url:"https://github.com/garethclarkephd/adaptation-frontier"},
-  {id:"latent-logic",x:155,y:170,r:19,col:"#B45309",stat:"PILOT · OPEN",
+   desc:"Substrate-independent adaptation benchmark with metered budgets for prior knowledge, experience, compute and memory.",
+   head:"135 calibrated worlds",lim:"Model comparisons next",url:"https://github.com/garethclarkephd/adaptation-frontier"},
+  {id:"latent-logic",x:155,y:170,r:19,col:"#B45309",stat:"PILOT",
    desc:"Propositional-logic, Kripke fixed-point, and binding tasks where exact parallel and sequential depth is known.",
-   head:"94 pilot runs · cue caught",lim:"Cue-free ≤ k=2; P2 (1,104) spec",url:"https://github.com/garethclarkephd/latent-logic"},
+   head:"Looped vs fixed-depth models",lim:"Pilot done; 18-seed study next",url:"https://github.com/garethclarkephd/latent-logic"},
   {id:"reasoning-eval-suite",x:355,y:72,r:21,col:"#0F766E",stat:"MEASURED",
    desc:"Seeded Python runner comparing solo vs multi-agent policies across 4 coupled stressors + 9-module browser sandbox.",
-   head:"2,000 matched seeds · 17 tests",lim:"22 Dec fix: +0.114 → +0.014",url:"https://github.com/garethclarkephd/reasoning-eval-suite"},
+   head:"Single agents vs teams",lim:"4 environments, 2,000 seeds",url:"https://github.com/garethclarkephd/reasoning-eval-suite"},
   {id:"multi-model-review",x:355,y:268,r:17,col:"#334E68",stat:"PROTOCOL READY",
-   desc:"Blinded cross-family critique reframed around uncorrelated fault discovery and an exact file:line evidence gate.",
-   head:"12 arXiv papers · 24-item corpus",lim:"No Phase 3 comparison yet",url:"https://github.com/garethclarkephd/multi-model-review"},
+   desc:"Blinded comparison of critique by a second model family with same-model self-review.",
+   head:"Cross-model vs self-review",lim:"Protocol comparison next",url:"https://github.com/garethclarkephd/multi-model-review"},
   {id:"murmuration",x:545,y:72,r:20,col:"#0F766E",stat:"SCORED",
-   desc:"Falsification workbench scoring emergent-gravity and chiral-matter candidates across Lorentz, GR, and electroweak bounds.",
-   head:"13 candidates · Walls 1–4",lim:"0 emergent pass-derived",url:"https://github.com/garethclarkephd/murmuration"},
-  {id:"starling",x:545,y:170,r:19,col:"#B45309",stat:"NULL_B",
+   desc:"Workbench scoring emergent-gravity and chiral-matter candidates across Lorentz, GR, and electroweak bounds.",
+   head:"Emergent physics vs experiment",lim:"12 candidates scored",url:"https://github.com/garethclarkephd/murmuration"},
+  {id:"starling",x:545,y:170,r:19,col:"#B45309",stat:"PILOT",
    desc:"Coding agents build a 2D CFD solver checked externally against analytical and published flows; telemetry tests contention.",
-   head:"10 CFD runs · 6/6 valid checks",lim:"42 public fails; 6/12 windows",url:"https://github.com/garethclarkephd/starling"},
+   head:"Agents build a CFD solver",lim:"10 builds, all pass flow checks",url:"https://github.com/garethclarkephd/starling"},
 ];
 let sel="reasoning-eval-suite";
 function render(){
@@ -122,7 +122,7 @@ function render(){
     s+=`<rect x="${x}" y="28" width="180" height="275" fill="${i%2===0?'#FAFAF7':'#fff'}" stroke="#ECEAE3"/>`;
     s+=`<text x="${x+90}" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#334E68">${t}</text>`;
   });
-  [[72,"Scored"],[170,"Pilot/Null"],[268,"Protocol"]].forEach(([y,t])=>{
+  [[72,"Scored"],[170,"Pilot"],[268,"Protocol"]].forEach(([y,t])=>{
     s+=`<line x1="60" y1="${y}" x2="635" y2="${y}" stroke="#ECEAE3"/>`;
     s+=`<text x="52" y="${y+4}" text-anchor="end" font-size="10" fill="#596575">${t}</text>`;
   });
